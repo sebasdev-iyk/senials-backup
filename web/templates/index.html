@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reconocimiento de Gestos</title>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+</head>
+<body>
+    <video id="video" width="640" height="480" autoplay></video>
+    <div id="prediction">-</div>
+
+    <script>
+        const video = document.getElementById('video');
+        const predictionEl = document.getElementById('prediction');
+
+        const hands = new Hands({
+            locateFile: (file) => {
+                return `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`;
+            }
+        });
+
+        hands.setOptions({
+            maxNumHands: 1,
+            modelComplexity: 1,
+            minDetectionConfidence: 0.5,
+            minTrackingConfidence: 0.5
+        });
+
+        hands.onResults(async (results) => {
+            if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+                const landmarks = results.multiHandLandmarks[0];
+                const landmarkArray = [];
+                
+                for (const landmark of landmarks) {
+                    landmarkArray.push(landmark.x, landmark.y, landmark.z);
+                }
+
+                try {
+                    const response = await fetch('http://localhost:5000/predict', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ landmarks: landmarkArray })
+                    });
+                    const data = await response.json();
+                    predictionEl.textContent = data.prediction;
+                } catch (error) {
+                    console.error('Error:', error);
+                    predictionEl.textContent = '!';
+                }
+            } else {
+                predictionEl.textContent = '-';
+            }
+        });
+
+        const camera = new Camera(video, {
+            onFrame: async () => {
+                await hands.send({image: video});
+            },
+            width: 640,
+            height: 480
+        });
+        camera.start();
+    </script>
+</body>
+</html>
