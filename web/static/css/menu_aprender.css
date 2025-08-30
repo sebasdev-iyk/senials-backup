@@ -1,0 +1,326 @@
+:root {
+    --color-bg: #050505;
+    --color-text: #ffffff;
+    --color-primary: #ff3366;
+    --color-secondary: #3366ff;
+    --color-tertiary: #33ddff;
+    --color-accent: #ffcc00;
+    --card-radius: 16px;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --card-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.5);
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.back-button {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.6rem 1.2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 100px;
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    height: 100vh;
+    overflow: hidden;
+    line-height: 1.5;
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.gradient-blob {
+    position: absolute;
+    border-radius: 100%;
+    filter: blur(40px);
+    opacity: 0.3;
+    animation: float 20s infinite alternate ease-in-out;
+}
+
+.gradient-blob:nth-child(1) {
+    background: linear-gradient(
+        to right,
+        var(--color-primary),
+        var(--color-secondary)
+    );
+    width: 150vw;
+    height: 150vw;
+    top: -100%;
+    left: -25%;
+    animation-delay: 0s;
+}
+
+.gradient-blob:nth-child(2) {
+    background: linear-gradient(
+        to right,
+        var(--color-tertiary),
+        var(--color-secondary)
+    );
+    width: 150vw;
+    height: 150vw;
+    bottom: -100%;
+    right: -25%;
+    animation-delay: -5s;
+}
+
+.gradient-blob:nth-child(3) {
+    background: linear-gradient(
+        to right,
+        var(--color-accent),
+        var(--color-primary)
+    );
+    width: 100vw;
+    height: 100vw;
+    top: 30%;
+    left: -50%;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(2%, 2%) scale(1.02);
+    }
+    100% {
+        transform: translate(-2%, -2%) scale(0.98);
+    }
+}
+
+main {
+    width: 100%;
+    height: 100vh;
+    padding: 1rem;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+    flex-shrink: 0;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+    background: linear-gradient(
+        to right,
+        var(--color-text),
+        rgba(255, 255, 255, 0.7)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-bottom: 1rem;
+}
+
+.alphabet-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+}
+
+.alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 1000px;
+    padding: 1rem;
+}
+
+.letter-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    padding: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: var(--transition);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    min-height: 60px;
+}
+
+.letter-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at var(--x, 50%) var(--y, 50%),
+        rgba(255, 255, 255, 0.1) 0%,
+        transparent 50%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.letter-btn:hover::before {
+    opacity: 1;
+}
+
+.letter-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive design */
+@media (min-width: 480px) {
+    .alphabet-grid {
+        grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+        gap: 1rem;
+    }
+    
+    .letter-btn {
+        padding: 1.2rem;
+        font-size: 1.8rem;
+        min-height: 70px;
+    }
+    
+    h1 {
+        font-size: 3rem;
+    }
+}
+
+@media (min-width: 768px) {
+    main {
+        padding: 2rem;
+    }
+    
+    header {
+        margin-bottom: 3rem;
+    }
+    
+    h1 {
+        font-size: 3.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .alphabet-grid {
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        gap: 1.25rem;
+        max-width: 1200px;
+    }
+    
+    .letter-btn {
+        padding: 1.5rem;
+        font-size: 2rem;
+        min-height: 80px;
+        border-radius: 20px;
+    }
+    
+    .gradient-blob {
+        filter: blur(60px);
+        opacity: 0.4;
+    }
+}
+
+@media (min-width: 1024px) {
+    h1 {
+        font-size: 4rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .alphabet-grid {
+        grid-template-columns: repeat(13, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .letter-btn {
+        padding: 1.8rem;
+        font-size: 2.2rem;
+        min-height: 90px;
+    }
+    
+    .gradient-blob {
+        filter: blur(80px);
+        opacity: 0.5;
+    }
+}
+
+@media (min-width: 1400px) {
+    .alphabet-grid {
+        grid-template-columns: repeat(13, 1fr);
+        max-width: 1400px;
+    }
+    
+    .letter-btn {
+        padding: 2rem;
+        font-size: 2.5rem;
+        min-height: 100px;
+    }
+}
+
+/* Animaciones para las letras */
+@keyframes cardFloat {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-3px);
+    }
+}
+
+.letter-btn {
+    animation: cardFloat 4s infinite alternate ease-in-out;
+}

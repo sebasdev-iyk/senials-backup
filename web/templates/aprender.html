@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprendizaje de Lengua de Señas</title>
+    <!-- Incluir Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/aprender.css') }}">
+</head>
+<body>
+    <!-- Botón de retroceso -->
+    <div class="back-button" id="backButton">
+        <i class="material-icons">arrow_back</i>
+    </div>
+
+    <div class="background">
+        <div class="gradient-blob"></div>
+        <div class="gradient-blob"></div>
+        <div class="gradient-blob"></div>
+    </div>
+
+    <div class="main-container">
+        <header>
+            <div class="letter-display">
+                <h1 id="currentLetter">A</h1>
+                <div class="letter-counter">
+                    <span id="letterProgress">1</span> / 26
+                </div>
+            </div>
+            <p class="subtitle">Realiza la seña de la letra con tu mano y la cámara la detectará usando inteligencia artificial</p>
+        </header>
+
+        <div class="content-container">
+            <div class="video-container">
+                <div class="camera-and-reference">
+                    <div class="camera-container no-hand" id="cameraContainer">
+                        <video id="input_video" style="display: none;" autoplay playsinline></video>
+                        <canvas id="output_canvas" width="720" height="480"></canvas>
+                    </div>
+                    <div class="reference-image">
+                        <div class="hand-svg" id="referenceLetter">A</div>
+                        <div class="reference-label">Letra de referencia</div>
+                    </div>
+                </div>
+                <div class="prediction-display" id="predictionDisplay">
+                    Haz con la mano como se ve en la figura para hacer la letra  <strong>A</strong>
+                </div>
+            </div>
+
+            <div class="controls-container">
+                <h3>Estado de la Práctica</h3>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 3.8%"></div>
+                </div>
+                
+                <div class="status" id="practiceStatus">
+                    <div class="status-item">Iniciando...</div>
+                </div>
+                
+                <div class="navigation-container">
+                    <button id="prevBtn" class="nav-btn" disabled>
+                        <i class="material-icons">arrow_back</i>
+                        Anterior
+                    </button>
+                    <button id="nextBtn" class="nav-btn">
+                        Siguiente
+                        <i class="material-icons">arrow_forward</i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/aprender.js') }}"></script>
+</body>
+</html>

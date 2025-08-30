@@ -19,8 +19,22 @@ def normalize_landmarks(X):
     return X_scaled.reshape(-1, 63)
 
 @app.route('/')
-def index():
-    return render_template('index.html')
+def main():
+    return render_template('main.html')
+
+
+@app.route('/aprender')
+def aprender():
+    return render_template('aprender.html')
+
+@app.route('/menu_aprender')
+def menu_aprender():
+    return render_template('menu_aprender.html')
+
+
+@app.route('/palabras')
+def palabras():
+    return render_template('palabras.html')
 
 @app.route('/predict', methods=['POST'])
 def predict():

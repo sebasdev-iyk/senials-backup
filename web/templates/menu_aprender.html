@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprender Señas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/menu_aprender.css') }}">
+</head>
+<body>
+    <button onclick="window.location.href='../index.html'" class="back-button">Regresar</button>
+    <div class="background">
+        <div class="gradient-blob"></div>
+        <div class="gradient-blob"></div>
+        <div class="gradient-blob"></div>
+    </div>
+
+    <main>
+        <header>
+            <h1>Abecedario de Señas</h1>
+            <p class="subtitle">Aprende el lenguaje de señas letra por letra</p>
+        </header>
+        
+        <div class="alphabet-container">
+            <div class="alphabet-grid" id="alphabetGrid">
+                <!-- Los botones del abecedario se generarán aquí -->
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/menu_aprender.js') }}"></script>
+</body>
+</html>

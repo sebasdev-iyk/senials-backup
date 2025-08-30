@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Señals - Comunicación Inclusiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <div class="background">
+        <div class="gradient-blob"></div>
+        <div class="gradient-blob"></div>
+        <div class="gradient-blob"></div>
+    </div>
+
+    <main>
+        <div class="hero">
+            <h1 class="logo">Senials</h1>
+            <p class="subtitle">Comunicación inclusiva a través de la visión por computadora</p>
+        </div>
+
+        <div class="cards-container">
+            <div class="card card-1" data-rotation-factor="2" data-href="palabras/index.html">
+                <div class="card-content">
+                    <h2>Reconocimiento en tiempo real</h2>
+                    <p>Utiliza tu cámara para reconocer el lenguaje de señas instantáneamente. Nuestra tecnología avanzada detecta y traduce tus gestos en palabras en tiempo real.</p>
+                    <div class="card-footer">
+                        <button class="card-button">Empezar</button>
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-2" data-rotation-factor="2" data-href="t/index.html">
+                <div class="card-content">
+                    <h2>Aprende lenguaje de señas</h2>
+                    <p>Explora nuestro catálogo interactivo de señas. Con tutoriales paso a paso, aprenderás a comunicarte de forma efectiva con la comunidad sorda.</p>
+                    <div class="card-footer">
+                        <button class="card-button">Explorar</button>
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="predicion/index.html" style="text-decoration: underline; font-size: 1rem; color: var(--color-text);">Reconocimiento de Lenguaje de Señas Peruano (beta)</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Senials &copy; 2025 - Algoritmos y estructuras de datos</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
